@@ -47,9 +47,9 @@ int main(){
             prev=end;
         }
         printf("Enter more(Y/N):");
-        yn=tolower(getch 1);
+        yn=tolower(getch());
         
-    }while (yn='y'||yn=(char)13);
+    }while (yn=='y'||yn=='\n');
     system("cls");
     printf("The list (Left to Right ):\n");
     display(start,1);
