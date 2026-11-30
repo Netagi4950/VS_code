@@ -29,27 +29,32 @@ void displayList(node *p){
     printf("NULL\n");
 
 }
-p temp=head;
-while(temp-> next!=NULL){
-    p=temp;
-    temp=temp->next;
-}
-p->next=NULL;
-free(temp);
-node displayLast (node *h){
-    node *t,*p;
+node *deleteLast(node *h){
+    if (h==NULL){
+        printf("The list is empty\n");
+        return NULL;
+    }
+
+    if (h->next==NULL){
+        printf("The deleted element is: %d\n",h->data);
+        free(h);
+        return NULL;
+    }
+
+    node *p=h,*t=h;
     while (t->next!=NULL){
         p=t;
         t=t->next;
     }
-    printf("The deleted element :%d\n",t->data);
+
+    printf("The deleted element is: %d\n",t->data);
     p->next=NULL;
     free(t);
-    return ;
+    return h;
 }
 
 int main(){
-    node *head,*p,*temp;
+    node *head,*temp;
     char yn;
     head=NULL;
     do{
@@ -58,11 +63,12 @@ int main(){
         printf("Enter data: ");
         scanf("%d",&temp->data);
         head=toFront(temp,head);
-        printf("Whant to enter more(y/n): ");
+        printf("Want to enter more(y/n): ");
         yn=getch();
 
     }while (yn=='y'||yn=='Y'||yn==(char)13);
     system("cls");
+    head=deleteLast(head);
     displayList(head);
     return 0;
 }
