@@ -1,33 +1,61 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
-int main (){
-    system ("cls");
-    char c[10];
-    printf("--------------------\n");
-    printf ("This is made to find out the value of X\n");
-    printf("x=the distence covered by th water flow\nwhen the water is goming out form the the hole in the bottol or somethinglike that\n ");
-    printf("--------------------\n");
-    scanf("%c",c);
-    system ("cls");
-    int h,h1;
-    float math,i=0;
-    printf ("Ennter me the hight form the uper level of hte water: ");
-    scanf ("%d",&h);
-    system("cls");
-    printf ("Enter me the hight form the lower level of hte water: ");
-    scanf ("%d",&h1);
+#include <conio.h>
 
-    math =h*h1;
-    math =math*2;
-    math = sqrt(math);
-    //while (i * i <= math){
+typedef struct list{
+    int data;
+    struct list *next;
+    
+}node;
 
-    //    i++;
-    //}
-    //i--;
+node *newNode(){
+    node *x=(node*)malloc(sizeof(node));
+    x->next=NULL;
+    return x;
+}
+node *toFornt(node *t, node *h){
+    t->next=h;
+    return t;
+}
+node *delfirst(node *h){
+    if(h==NULL){
+        printf("The list is empty\n");
+        return NULL;
+    }
+    node *t=h;
+    h=h->next;
+    printf("The deleted element is - %d\n",t->data);
+    free(t);
+    return h;
+    
+}
+void displaylist(node *p){
+    printf("The linked list->\n");
+    while(p!=NULL){
+        printf ("%d->",p->data);
+        p=p->next;
+        
+    }
+    printf("Null\n");
+    
+}
+
+int main(){
+    node *head, *temp;
+    char yn;
+    head = NULL;
+    do{
+        temp=newNode();
+        system("cls");
+        printf("Enter data:");
+        scanf("%d",&temp->data);
+        head=toFornt(temp,head);
+        printf("What to enter no(Y/N):");
+        yn=getch();
+        
+    }while (yn=='y'||yn=='Y'||yn==(char)13);
     system ("cls");
-    printf ("The value of X is : %.2f\n",math);
-    system ("pause");
+    head=delfirst(head);
+    displaylist(head);
     return 0;
 }
