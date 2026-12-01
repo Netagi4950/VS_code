@@ -3,47 +3,47 @@
 #include <conio.h>
 
 typedef struct list{
-    int data ;
+    int data;
     struct list *next;
-
+    
 }node;
+
 node *newNode(){
     node *x=(node*)malloc(sizeof(node));
     x->next=NULL;
     return x;
-
 }
-node *toFront(node *t,node *h){
+node *toFornt (node *t,node *h){
     t->next=h;
     h=t;
     return h;
-
+    
 }
-void displayList(node *p){
-    printf("The linked list-\n");
-    while (p!=NULL){
-        printf("%d->",p->data);
+void displaylist(node *p){
+    printf("The linked list->\n");
+    while(p!=NULL){
+        printf ("%d->",p->data);
         p=p->next;
-
+        
     }
-    printf("NULL\n");
-
+    printf("Null\n");
+    
 }
 int main(){
-    node *head,*p,*temp;
+    node *head ,*p ,*temp;
     char yn;
-    head=NULL;
+    head = NULL;
     do{
         temp=newNode();
         system("cls");
-        printf("Enter data: ");
+        printf("Enter data:");
         scanf("%d",&temp->data);
-        head=toFront(temp,head);
-        printf("Whant to enter more(y/n): ");
+        head=toFornt(temp,head);
+        printf("What to enter no(Y/N):");
         yn=getch();
-
+        
     }while (yn=='y'||yn=='Y'||yn==(char)13);
-    system("cls");
-    displayList(head);
+    system ("cls");
+    displaylist(head);
     return 0;
 }
