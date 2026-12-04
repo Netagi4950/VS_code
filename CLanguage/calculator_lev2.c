@@ -12,69 +12,71 @@ int main(){
         scanf("%d",& math);
         switch (math){
             case 1:
-            system ("cls");
-                long long a,b=0;
+                system ("cls");
+                long long a=0,b=0;
                 char choice;
-    
                 printf("Addition Operation\n################\n");
+                printf("Enter the no-->");
+                scanf("%lld",&a);
     
-                    do {
-                        for(int i=0;i<2;i++){
-                        //    printf("\n");
-                        printf("Enter the no--");
-                        scanf("%lld",&a);
-                        a=a+b;
-                        b=a;
-                    }
-                    system ("cls");
+                do{
+                    printf("Enter the no-->");
+                    scanf("%lld",&b);
+                    b=a+b;
+                    a=b;
+                    printf("\nThe result is--%lld\n", b); // Show result before clearing screen
                     printf("If you want more ,press enter--");
-                    choice = getch();
-                    printf("\nThe result is--%lld\n", b);
-                
-                } while (choice=='y'||choice==(char)13);
+                    choice = getch(); // Read choice inside the loop before checking while
+                    printf("\n");
+                }while (choice=='y'||choice==(char)13); // Close the do-while loop properly
+    
+                system ("cls");
+                printf("The result is--%lld\n", b);
                 break;
             case 2:
     
                 system ("cls");
                 printf("Subtraction Operation (First - Second)\n######################################\n");
-                long long no1,no2,no3;
+                long long no1=0,no2=0;
                 char choice1;
                 //printf("The bigger no should be at first-->\n");
                 printf("In minus, you can have only two no-->\n\n\n");
+                //printf("\n");
+                printf("Enter the no one-->");
+                scanf("%lld",&no1);
                 do{
-        
-                    printf("\n");
-                    printf("Enter the no one--");
-                    scanf("%lld",&no1);
-                    printf("Enter the no two--");
+                    printf("Enter the no two-->");
                     scanf("%lld",&no2);
-                    no3=no1-no2;
+                    no2=no1-no2;
+                    no1=no2;
                     system("cls");
-                    printf("\nThe result is--%lld\n\n",no3);
-                    printf("If you want more ,press enter--");
+                    printf("\nThe result is-->%lld\n\n",no2);
+                    printf("If you want more ,press enter-->");
                     choice1=getch();
                     printf("\n");
-                }while(choice1=='y'||choice1==(char)13);
+                }while(choice1=='y'||choice1==(char)13);  
+
                 break;
             case 3:
         
                 system ("cls");
                 printf("Multiplication Operation\n########################\n");
-                long long no4,no5=1;
+                long long no4=1,no5=1;
                 char choice3;
+                printf("Enter the no-->");
+                scanf("%lld",&no4);
                 do {
-            
-                    printf("\n");
                     printf("Enter the no--");
-                    scanf("%lld",&no4);
-                    no4=no4*no5;
-                    no5=no4;
+                    scanf("%lld",&no5);
+                    no5=no4*no5;
+                    no4=no5;
                     system("cls");
+                    printf("\nThe result is--%lld\n",no5);
                     printf("If you want more ,press enter--");
                     choice3 = getch();
-                    printf("\nThe result is--%lld\n",no5);
-                    printf("\n");
+                    printf("\n\n");
                 } while (choice3=='y'||choice3==(char)13);
+                
                 break;
             case 4:
             
@@ -82,25 +84,24 @@ int main(){
                 printf("Division Operation\n##################\n");
                 double no6=1,no7=1;
                 char choice4;
-                int n=1;
                 do {
-            
                     no6=1;
                     no7=1;
-                    printf("Enter the no--");
+                    //system ("cls");
+                    printf("Enter the no-->");
                     scanf("%lf",&no6);
+                    int n=1;
                     do{
-            
                         if(n>1)
                             printf("Division by zero is not allowed. Please enter a non-zero number.\n");
-                        printf("Enter the no--");
+                        printf("Enter the no-->");
                         scanf("%lf",&no7);
                         n++;
                     }while(no7==0);
                     no6=no6/no7;
                     system("cls");
-                    printf("\nThe result is--%.2lf\n", no6);
-                    printf("If you want more ,press enter--");
+                    printf("\nThe result is-->%.2lf\n", no6);
+                    printf("If you want more ,press enter-->");
                     printf("\n");
                     choice4= getch();
                 } while (choice4=='y'||choice4==(char)13);
