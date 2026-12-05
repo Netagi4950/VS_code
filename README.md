@@ -1,6 +1,7 @@
 # Hi there, I'm Sayantan 👋 
 
 <img src="https://img.shields.io/badge/Profile%20views-14.5k-blueviolet?style=flat-square" alt="Profile Views" />
+
 Welcome to my GitHub space! I’m a passionate developer diving deep into hands-on STEM learning, system programming, and modern software development. I love building practical tools, tackling algorithmic challenges, and exploring how things work under the hood.
 
 ---
@@ -29,6 +30,7 @@ Welcome to my GitHub space! I’m a passionate developer diving deep into hands-
 <p align="center">
   <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=Netagi4950&layout=compact&theme=radical&hide_border=true" alt="Top Languages" />
 </p>
+
 ---
 
 ### 🤝 Connect with Me
