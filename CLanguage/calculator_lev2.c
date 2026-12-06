@@ -55,9 +55,9 @@ int main(){
                 }while (choice=='y'||choice==(char)13); // Close the do-while loop properly
     
                 system ("cls");
-                printf(ANSI_MAGENTA);
-                printf("\nThe result is-->%lld\n",b);
-                printf(ANSI_RESET);
+                //printf(ANSI_MAGENTA);
+                //printf("\nThe result is-->%lld\n",b);
+                //printf(ANSI_RESET);
                 break;
             }
             case 2:{
@@ -88,7 +88,7 @@ int main(){
                     choice1=getch();
                     printf("\n");
                 }while(choice1=='y'||choice1==(char)13);  
-
+                system("cls");
                 break;
             }
             case 3:{
@@ -116,7 +116,7 @@ int main(){
                     choice3 = getch();
                     printf("\n\n");
                 } while (choice3=='y'||choice3==(char)13);
-                
+                system("cls");
                 break;
             }
             case 4:{
@@ -137,7 +137,7 @@ int main(){
                     do{
                         if(n>1)
                             printf(ANSI_RED"Division by zero is not allowed. Please enter a non-zero number.\n"ANSI_RESET);
-                        printf(ANSI_BLUE"Enter the no-->"ANSI_RESET);
+                        printf(ANSI_RED"Enter the no-->"ANSI_RESET);
                         printf(ANSI_ORANGE);
                         scanf("%lf",&no7);
                         printf(ANSI_RESET);
@@ -152,17 +152,23 @@ int main(){
                     printf("\n");
                     choice4= getch();
                 } while (choice4=='y'||choice4==(char)13);
+                system("cls");
+                break;
+            }
+            case 5:{
+                system("cls");
                 break;
             }
             default:{
-                printf("Invalid choice\n\n");
+                system("cls");
+                printf(ANSI_RED"Invalid choice\n\n"ANSI_RESET);
                 break;
             }
-        } 
+        }    
         //
-        printf(ANSI_BRIGHT_MAGENTA"Do you want to continue? Press Enter or Y for yes-->"ANSI_RESET);
-        printf("\n\n");
+        printf(ANSI_BRIGHT_MAGENTA"Do you want to continue? Press Enter or y for yes-->"ANSI_RESET);
         choice_a=getch();
+        printf("\n\n");
     }while(choice_a=='y'||choice_a==(char)13); 
     printf(ANSI_ORANGE);
     system ("pause ");
