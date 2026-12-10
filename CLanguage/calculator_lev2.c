@@ -20,7 +20,7 @@ int main(){
     do{
         
         system ("cls");
-        int  math;
+        int  math=0;
         printf(ANSI_GREEN"1 - Addition\n"ANSI_RESET);
         printf(ANSI_RED"2 - Subtraction\n"ANSI_RESET);
         printf(ANSI_CYAN"3 - Multiplication\n"ANSI_RESET);
@@ -32,7 +32,13 @@ int main(){
         printf(ANSI_ORANGE);
         scanf("%d",& math);
         printf(ANSI_RESET);
+        int i;
+        if(math==6){
+            i=1;
+            break;
+        }       
         switch (math){
+            
             case 1:{
                 cls;
                 long long a=0,b=0;
@@ -50,18 +56,13 @@ int main(){
                     b=a+b;
                     a=b;
                     printf(ANSI_BLUE"Do you want to continue? Press Enter or Y for yes-->"ANSI_RESET);
-                    choice = getch(); // Read choice inside the loop before checking while
+                    choice = getch(); 
                     cls;
                     printf(ANSI_MAGENTA);
-                    printf("\nThe result is-->%lld\n", b); // Show result before clearing screen
+                    printf("\nThe result is-->%lld\n", b);
                     printf(ANSI_RESET);
                     printf("\n");
-                }while (choice=='y'||choice==(char)13); // Close the do-while loop properly
-    
-                //cls;
-                //printf(ANSI_MAGENTA);
-                //printf("\nThe result is-->%lld\n",b);
-                //printf(ANSI_RESET);
+                }while (choice=='y'||choice==(char)13); 
                 break;
             }
             case 2:{
@@ -70,9 +71,9 @@ int main(){
                 printf(ANSI_RED"Subtraction Operation (First - Second)\n######################################\n"ANSI_RESET);
                 long long no1=0,no2=0;
                 char choice1;
-                //printf("The bigger no should be at first-->\n");
+                
                 printf(ANSI_RED"In minus, you can have only two no-->\n\n\n"ANSI_RESET);
-                //printf("\n");
+                
                 printf(ANSI_BLUE"Enter the no one-->"ANSI_RESET);
                 printf(ANSI_ORANGE);
                 scanf("%lld",&no1);
@@ -92,7 +93,7 @@ int main(){
                     printf(ANSI_RESET);
                     printf("\n");
                 }while(choice1=='y'||choice1==(char)13);  
-                //cls;
+                
                 break;
             }
             case 3:{
@@ -131,7 +132,7 @@ int main(){
                 do {
                     no6=1;
                     no7=1;
-                    //system ("cls");
+                    
                     printf(ANSI_BLUE"Enter the no-->"ANSI_RESET);
                     printf(ANSI_ORANGE);
                     scanf("%lf",&no6);
@@ -147,12 +148,12 @@ int main(){
                         n++;
                     }while(no7==0);
                     no6=no6/no7;
-                    printf(ANSI_BLUE"Do you want to continue? Press Enter or Y for yes-->"ANSI_RESET);
-                    choice4=getch();
-                    cls;
                     printf(ANSI_MAGENTA);
                     printf("\nThe result is-->%.2lf\n", no6);
                     printf(ANSI_RESET);
+                    printf(ANSI_BLUE"Do you want to continue? Press Enter or Y for yes-->"ANSI_RESET);
+                    choice4=getch();
+                    cls;
                 } while (choice4=='y'||choice4==(char)13);
                 break;
             }
@@ -173,8 +174,8 @@ int main(){
                     no10=no9+no10;
                     no9=no10;
                     no11=no11+1;
-                    no10=no10/no11;
-                        
+                    no10=no10/no11;                        
+                    
                     printf(ANSI_BLUE"Do you want to continue? Press Enter or y for yes-->"ANSI_RESET);
                     choice_c=getch();
                     cls;
@@ -183,7 +184,7 @@ int main(){
                     printf(ANSI_BRIGHT_MAGENTA);
                     printf("The  result is-->%.2lf\n",no10);
                     printf(ANSI_RESET);
-                    //cls;
+                    
                 }while(choice_c=='y'||choice_c==(char)13);
                 break;
             }
@@ -203,13 +204,14 @@ int main(){
                 break;
             
         }
-            
-        printf(ANSI_ORANGE);
-        printf("Do you want to go back to home page\nThen press 'y'or Enter-->");
-        printf(ANSI_RESET);
-        choice_a=getch();
-        printf("\n\n");
+        if (i!=1){    
+            printf(ANSI_ORANGE);
+            printf("Do you want to go back to home page\nThen press 'y'or Enter-->");
+            printf(ANSI_RESET);
+            choice_a=getch();
+            printf("\n\n");
+        }
     }while(choice_a=='y'||choice_a==(char)13); 
     
     return 0;
-}//left to do something you have to have it like avik sir 
+} 
