@@ -35,12 +35,7 @@ int main(){
         printf(ANSI_BLUE"Enter your choice-->"ANSI_RESET);
         printf(ANSI_ORANGE);
         scanf("%d",& choice);
-        printf(ANSI_RESET);
-        int i=0;
-        if(choice==8){
-            i=1;
-            break;
-        }       
+        printf(ANSI_RESET);       
         switch (choice){
             
             case 1:{
@@ -246,17 +241,17 @@ int main(){
                 cls;
                 printf(ANSI_RED"Invalid choice\n\n"ANSI_RESET);
                 printf(ANSI_RED"You have to go-back and rewrite the choice\n\n"ANSI_RESET);
-                return 0;
-                //break;
+                choice_a='y';
+                continue;
             
         }
-        if (i!=1){    
-            printf(ANSI_ORANGE);
-            printf("Do you want to go back to home page\nThen press 'y'or Enter-->");
-            printf(ANSI_RESET);
-            choice_a=getch();
-            printf("\n\n");
-        }
+            
+        printf(ANSI_ORANGE);
+        printf("Do you want to go back to home page\nThen press 'y'or Enter-->");
+        printf(ANSI_RESET);
+        choice_a=getch();
+        printf("\n\n");
+        
     }while(choice_a=='y'||choice_a==(char)13); 
     
     return 0;
