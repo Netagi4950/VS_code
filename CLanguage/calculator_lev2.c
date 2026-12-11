@@ -6,36 +6,38 @@
 #define ANSI_BOLD    "\x1b[1m"
 #define ANSI_RED     "\x1b[31m"
 #define ANSI_GREEN   "\x1b[32m"
-#define ANSI_PINK            "\x1b[38;5;205m"
+#define ANSI_PINK    "\x1b[38;5;205m"
 #define ANSI_YELLOW  "\x1b[33m"
 #define ANSI_CYAN    "\x1b[36m"
 #define ANSI_CLEAR   "\x1b[2J\x1b[H"
 #define ANSI_BLUE    "\x1b[34m"
-#define ANSI_MAGENTA         "\x1b[35m"
+#define ANSI_MAGENTA "\x1b[35m"
 #define ANSI_BRIGHT_MAGENTA  "\x1b[95m"
-#define ANSI_ORANGE         "\x1b[38;5;208m"
+#define ANSI_ORANGE  "\x1b[38;5;208m"
+
 #define pause system("pause");
 #define cls system("cls");
 int main(){
     char choice_a;
     do{
-        
+    
         system ("cls");
         int  choice=0;
         printf(ANSI_GREEN"1 - Addition\n"ANSI_RESET);
-        printf(ANSI_RED"2 - Subtraction\n"ANSI_RESET);
-        printf(ANSI_CYAN"3 - Multiplication\n"ANSI_RESET);
-        printf(ANSI_YELLOW"4 - Division\n"ANSI_RESET);
-        printf(ANSI_BRIGHT_MAGENTA"5 - Average\n"ANSI_RESET);
-        printf(ANSI_PINK"6 - Square\n"ANSI_RESET);
-        printf(ANSI_RED"7 - Exit\n"ANSI_RESET);
+        printf(ANSI_GREEN"2 - Subtraction\n"ANSI_RESET);
+        printf(ANSI_GREEN"3 - Multiplication\n"ANSI_RESET);
+        printf(ANSI_GREEN"4 - Division\n"ANSI_RESET);
+        printf(ANSI_GREEN"5 - Average\n"ANSI_RESET);
+        printf(ANSI_GREEN"6 - Square\n"ANSI_RESET);
+        printf(ANSI_GREEN"7 - Quabe\n"ANSI_RESET);
+        printf(ANSI_RED"8 - Exit\n"ANSI_RESET);
         printf(ANSI_BOLD"########################\n"ANSI_RESET);
         printf(ANSI_BLUE"Enter your choice-->"ANSI_RESET);
         printf(ANSI_ORANGE);
         scanf("%d",& choice);
         printf(ANSI_RESET);
-        int i;
-        if(choice==7){
+        int i=0;
+        if(choice==8){
             i=1;
             break;
         }       
@@ -70,7 +72,7 @@ int main(){
             case 2:{
     
                 cls;
-                printf(ANSI_RED"Subtraction Operation (First - Second)\n######################################\n"ANSI_RESET);
+                printf(ANSI_GREEN"Subtraction Operation (First - Second)\n######################################\n"ANSI_RESET);
                 long long no1=0,no2=0;
                 char choice;
                 
@@ -100,7 +102,7 @@ int main(){
             }
             case 3:{
                 cls;
-                printf(ANSI_CYAN"Multiplication Operation\n########################\n"ANSI_RESET);
+                printf(ANSI_GREEN"Multiplication Operation\n########################\n"ANSI_RESET);
                 long long no1=1,no2=1;
                 char choice;
                 printf(ANSI_BLUE"Enter the no-->"ANSI_RESET);
@@ -128,7 +130,7 @@ int main(){
             case 4:{
             
                 cls;
-                printf(ANSI_YELLOW"Division Operation\n##################\n"ANSI_RESET);
+                printf(ANSI_GREEN"Division Operation\n##################\n"ANSI_RESET);
                 double no1=1,no2=1;
                 char choice;
                 do {
@@ -161,7 +163,7 @@ int main(){
             }
             case 5:{
                 cls;
-                printf(ANSI_BRIGHT_MAGENTA"Average Operation\n##################\n"ANSI_RESET);
+                printf(ANSI_GREEN"Average Operation\n##################\n"ANSI_RESET);
                 double no1,no2,no3=1;
                 char choice;
                 printf (ANSI_BLUE"Enter the no-->"ANSI_RESET);
@@ -195,7 +197,7 @@ int main(){
                 char choice;
                 do{
                     cls;
-                    printf(ANSI_PINK"Average Operation\n##################\n"ANSI_RESET);
+                    printf(ANSI_GREEN"square Operation\n##################\n"ANSI_RESET);
                     int no1=0;
                     printf(ANSI_BLUE"Enter the no-->"ANSI_RESET);
                     printf(ANSI_ORANGE);
@@ -214,6 +216,28 @@ int main(){
                 break;
             }
             case 7:{
+                char choice;
+                do{
+                    cls;
+                    printf(ANSI_GREEN"square Operation\n##################\n"ANSI_RESET);
+                    int no1=0;
+                    printf(ANSI_BLUE"Enter the no-->"ANSI_RESET);
+                    printf(ANSI_ORANGE);
+                    scanf("%d",&no1);
+                    printf(ANSI_RESET);
+                    no1=no1*no1*no1;
+                    printf(ANSI_PINK);
+                    printf("Ther result is->%d\n",no1);
+                    printf(ANSI_RESET);
+                    
+                    printf(ANSI_BLUE"Do you want to continue? Press Enter or y for yes-->"ANSI_RESET);
+                    choice=getch();
+                    cls;
+                    printf("\n");
+                }while(choice=='y'||choice==(char)13);
+                break;
+            }
+            case 8:{
                 cls;
                 
                 break;
@@ -222,8 +246,8 @@ int main(){
                 cls;
                 printf(ANSI_RED"Invalid choice\n\n"ANSI_RESET);
                 printf(ANSI_RED"You have to go-back and rewrite the choice\n\n"ANSI_RESET);
-                choice_a='y';
-                break;
+                return 0;
+                //break;
             
         }
         if (i!=1){    
