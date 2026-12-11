@@ -1,6 +1,6 @@
 # Hi there, I'm Sayantan 👋 
 
-<img src="https://img.shields.io/badge/Profile%20views-14.5k-blueviolet?style=flat-square" alt="Profile Views" />
+<img src="https://img.shields.io/badge/Profile%20views-15.5k-blueviolet?style=flat-square" alt="Profile Views" />
 Welcome to my GitHub space! I’m a passionate developer diving deep into hands-on STEM learning, system programming, and modern software development. I love building practical tools, tackling algorithmic challenges, and exploring how things work under the hood.
 
 ---
