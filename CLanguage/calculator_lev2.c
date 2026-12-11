@@ -239,8 +239,8 @@ int main(){
             }
             case 8:{
                 cls;
-                
-                break;
+                return 0;
+                //break;
             }
             default:
                 cls;
