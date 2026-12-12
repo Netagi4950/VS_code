@@ -242,6 +242,7 @@ int main(){
                 printf(ANSI_RED"Invalid choice\n\n"ANSI_RESET);
                 printf(ANSI_RED"You have to go-back and rewrite the choice\n\n"ANSI_RESET);
                 choice_a='y';
+                pause;
                 continue;
             
         }
