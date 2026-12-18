@@ -7,8 +7,8 @@ int fact(int n){
     }
 }
 int main(){
-int n;
-printf("Enter a no ");
+    int n;
+    printf("Enter a no ");
     scanf("%d",&n);
     printf("Factroial of %d is %d \n",n ,fact(n));
     return 0;

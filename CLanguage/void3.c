@@ -1,11 +1,11 @@
 #include <stdio.h>
-void i(int n){
-    printf("hi %d \n",n); 
+void i(char n[90]){
+    printf("hi %s\n",n); 
 }
 int main(){
-    int k;
+    char k[90];
     printf("What is your name :");
-    scanf("%d",&k);
+    scanf("%20s",k);
     i(k);
-
+    return 0;
 }      
