@@ -13,18 +13,3 @@ int main(){
     printf("Factroial of %d is %d \n",n ,fact(n));
     return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
