@@ -29,7 +29,8 @@ Welcome to my GitHub space! I’m a passionate developer diving deep into hands-
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Netagi4950&layout=compact&theme=radical&hide_border=true" alt="Top Languages" />
+  <img src="https://img.shields.io/badge/C-63%25-A8B9CC?style=for-the-badge&logo=c&logoColor=white" alt="C 63%" />
+  <img src="https://img.shields.io/badge/Python-37%25-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 37%" />
 </p>
 
 ---
