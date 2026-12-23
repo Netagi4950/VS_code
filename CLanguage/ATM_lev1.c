@@ -62,6 +62,7 @@ int main (){
                 printf("|CASH DEPOSIT-->1  |\n");
                 printf("|CASH WITHDRAW-->2 |\n");
                 printf("|CASH LIST-->3     |\n");
+                printf("|EXIT-->4          |\n");
                 printf("####################\n\n");
                 printf(ANSI_RESET);
 
@@ -111,20 +112,20 @@ int main (){
                     cls;
                     if(amount_withdraw>amount){
                         printf(ANSI_RED"You do not have enough money to withdraw--UNSUCCESSFUL\n");
-                        printf(ANSI_RED"Your bank balance is-->%d\n",amount);
+                        printf(ANSI_RED"Your bank balance is-->$%d\n",amount);
                         printf(ANSI_RESET);
                     }
                     else if(amount_withdraw>=(amount-40)&&amount_withdraw<=amount){
                         printf(ANSI_RED"You will have a very low balance left-->WARNING\n\n"ANSI_RESET);
 
                         printf(ANSI_GREEN"Your transaction is successful--Done\n"ANSI_RESET);
-                        printf(ANSI_GREEN"Your withdraw is-->%d\n\n",amount_withdraw);
+                        printf(ANSI_GREEN"Your withdraw is-->$%d\n",amount_withdraw);
                         amount=amount-amount_withdraw;
                     }
                     else{
                         
                         printf(ANSI_GREEN"Your transaction is successful--Done\n\n"ANSI_RESET);
-                        printf(ANSI_GREEN"Your withdraw is-->%d\n\n",amount_withdraw);
+                        printf(ANSI_GREEN"Your withdraw is-->$%d\n\n",amount_withdraw);
                         amount=amount-amount_withdraw;
                     }
                     
@@ -147,6 +148,10 @@ int main (){
                     enter1=getch();
                     
 
+                }
+                else if(choice1==4){
+                    cls;
+                    return 0;
                 }
                 else{
                     cls;    
