@@ -5,28 +5,49 @@
 #define cls system("cls");
 #define pause system("pause");
 
+#define ANSI_RESET   "\x1b[0m"
+#define ANSI_BOLD    "\x1b[1m"
+#define ANSI_RED     "\x1b[31m"
+#define ANSI_GREEN   "\x1b[32m"
+#define ANSI_PINK    "\x1b[38;5;205m"
+#define ANSI_YELLOW  "\x1b[33m"
+#define ANSI_CYAN    "\x1b[36m"
+#define ANSI_CLEAR   "\x1b[2J\x1b[H"
+#define ANSI_BLUE    "\x1b[34m"
+#define ANSI_MAGENTA "\x1b[35m"
+#define ANSI_BRIGHT_MAGENTA  "\x1b[95m"
+#define ANSI_ORANGE  "\x1b[38;5;208m"
+
+
 int main (){
     cls;
     int pin=0,choice=0,choice1=0;
-    int amount_deposit=0,amount_withdrow=0,amount=100;
-    char enter,enter1;
+    int amount_deposit=0,amount_withdrow=0,amount=0;
+    char enter,enter1,enter2;
+    int count=1;
     do{
         cls;
+        
+        printf(ANSI_CYAN);
         printf("####################\n");
         printf("|        ATM       |\n");
         printf("####################\n\n");
+        printf(ANSI_RESET);
 
-        printf("Enter your pin-->");
+        printf(ANSI_BLUE"Enter your pin-->"ANSI_RESET);
+        
+        printf(ANSI_ORANGE);
         scanf("%d",&pin);
+        printf(ANSI_RESET);
         printf("\n\n");
-
+        
         if(pin==1234050){
-            printf("You have a correct pin--DONE\n");
+            printf(ANSI_GREEN"You have a correct pin--DONE\n"ANSI_RESET);
             choice=1;
             pause;
         }
         else{
-            printf("Your pin is not correct--UNDONE\n");
+            printf(ANSI_RED"Your pin is not correct--UNDONE\n"ANSI_RESET);
             choice=2;
             pause;
           
@@ -35,73 +56,128 @@ int main (){
         if (choice==1){
             do{
                 cls;
+                
+                printf(ANSI_CYAN);
                 printf("####################\n");
                 printf("|CASH DEPOSIT-->1  |\n");
                 printf("|CASH WITHDROW-->2 |\n");
                 printf("|CASH LIST-->3     |\n");
                 printf("####################\n\n");
+                printf(ANSI_RESET);
 
-                printf("Enter your choice-->");
+                printf(ANSI_BLUE"Enter your choice-->"ANSI_RESET);
+                printf(ANSI_ORANGE);
                 scanf("%d",&choice1);
+                printf(ANSI_RESET);
 
                 if (choice1==1){
                     cls;
+
+                    printf(ANSI_CYAN);
                     printf("####################\n");
                     printf("|   CASH DEPOSIT   |\n");
                     printf("####################\n\n");
+                    printf(ANSI_RESET);
+
+                    printf(ANSI_BLUE"Enter the amount you want to  deposit-->"ANSI_RESET);
                     
-                    printf("Enter the amount you want to  deposit-->");
+                    printf(ANSI_ORANGE);
                     scanf ("%d",&amount_deposit);
-                    
+                    printf(ANSI_RESET);
+                    amount=amount+amount_deposit;
+
                     cls;
-                    printf("Your transtion is sucessful--DONE\n\n");
-                    printf("Your deposit is-->%d\n",amount_deposit);
-                    break;
+                    printf(ANSI_GREEN"Your transtion is sucessful--DONE\n\n"ANSI_RESET);
+                    printf(ANSI_GREEN"Your deposit is-->%d\n\n",amount_deposit);
+                    
+                    printf(ANSI_BOLD"Press Enter if you want goback-->"ANSI_RESET);
+                    enter1=getch();
+                    
                 }
                 else if(choice1==2){
                     cls;
+
+                    printf(ANSI_CYAN);
                     printf("####################\n");
                     printf("|   CASH WITHDROW  |\n");
                     printf("####################\n\n");
-
-                    printf("Enter the amount you want to withdrow-->");
+                    printf(ANSI_RESET);
+                    
+                    printf(ANSI_BLUE"Enter the amount you want to withdrow-->"ANSI_RESET);
+                    printf(ANSI_ORANGE);
                     scanf("%d",&amount_withdrow);
-
+                    printf(ANSI_RESET);
+                    
                     cls;
-                    printf("Your transtion is sucessful--Done\n\n");
-                    printf("Your  Withdrow is-->%d",amount_withdrow);
-                    break;
+                    if(amount_withdrow>amount){
+                        printf(ANSI_RED"You do not have enough money to withdrow--UNSUCESSFFUL\n");
+                        printf(ANSI_RED"You bank balence is-->%d\n",amount);
+                        printf(ANSI_RESET);
+                    }
+                    else if(amount_withdrow>=(amount-40)&&amount_withdrow<=amount){
+                        printf(ANSI_RED"You will have very low balence left-->WARNING\n\n"ANSI_RESET);
+
+                        printf(ANSI_GREEN"Your transtion is sucessful--Done\n"ANSI_RESET);
+                        printf(ANSI_GREEN"Your  Withdrow is-->%d\n\n",amount_withdrow);
+                        amount=amount-amount_withdrow;
+                    }
+                    else{
+                        
+                        printf(ANSI_GREEN"Your transtion is sucessful--Done\n\n"ANSI_RESET);
+                        printf(ANSI_GREEN"Your  Withdrow is-->%d\n\n",amount_withdrow);
+                        amount=amount-amount_withdrow;
+                    }
+                    
+                    printf(ANSI_BOLD"Press Enter if you want to goback-->"ANSI_RESET);
+                    enter1=getch();
+                    
                 }
                 else if(choice1==3){
                     cls;
+
+                    printf(ANSI_CYAN);
                     printf("####################\n");
                     printf("|      CASH        |\n");
                     printf("####################\n\n");
+                    printf(ANSI_RESET);
+
+                    printf(ANSI_GREEN"You amount in bank is-->$%d\n\n",amount);
                     
-                    amount=amount+amount_deposit;
-                    amount=amount-amount_withdrow;
-                    printf("You amount in bank is-->$%d",amount);
-                    break;
+                    printf(ANSI_BOLD"Press Enter if you want to goback-->"ANSI_RESET);
+                    enter1=getch();
+                    
 
                 }
                 else{
-                    cls;
-                    printf("You have wrong choice--UNDONE\n");
-                    printf("Press Enter if you want goback-->");
+                    cls;    
+                    printf(ANSI_RED"You have wrong choice--UNDONE\n");
+                    printf(ANSI_BOLD"Press Enter if you want to goback-->"ANSI_RESET);
                     enter1=getch();                
-                    //break;
+                    
                 }
             }while(enter1==(char)13);
+            cls;
             break;
         }
         else if(choice==2){
             cls;
-            printf("Do you want to enter again-->");
-            enter=getch();
-            printf("\n\n");
+            if(count>=3){
+                printf(ANSI_RED"IT IS TOO MANY TO TRY--SUSPECIOUS\n");
+                printf("You can't try any more--BANED\n"ANSI_RESET);
+                pause;
+                cls;
+                return 0;
+            }
+            else{
+            
+                printf(ANSI_BOLD"Do you want to enter again-->"ANSI_RESET);
+                enter=getch();
+                count=count+1;
+                printf("\n\n");
+            }
         } 
     }while(enter==(char)13);
-
+    cls;
 
 
     return 0;
