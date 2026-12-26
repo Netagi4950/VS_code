@@ -23,7 +23,7 @@ int main (){
     cls;
     int pin=0,choice=0,choice1=0;
     int amount_deposit=0,amount_withdraw=0,amount=0;
-    char enter,enter1,enter2;
+    char enter,enter1;
     int count=1;
     do{
         cls;
